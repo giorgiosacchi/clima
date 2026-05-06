@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calcolo Anomalia Climatica</title>
+</head>
+<body>
+
+    <h2>Calcolo Anomalia Climatica</h2>
+    <label for="anno">Inserisci l'anno:</label>
+    <input type="number" id="anno" placeholder="Inserisci un anno">
+    <button onclick="calcola()">Calcola</button>
+
+    <h3>Risultati:</h3>
+    <p id="anomalia"></p>
+    <p id="differenza"></p>
+
+    <script>
+        function calcola() {
+            let anno = document.getElementById("anno").value;
+            if (!anno) {
+                alert("Per favore, inserisci un anno!");
+                return;
+            }
+
+            anno = parseInt(anno);
+            console.log("Anno inserito:", anno); // Debug
+
+            let anomaliaSelezionata = calcolaAnomalia(anno);
+            let anomalia2024 = calcolaAnomalia(2024);
+            let differenza = anomaliaSelezionata - anomalia2024;
+
+            document.getElementById("anomalia").innerText = 
+                `Anomalia climatica per il ${anno}: ${anomaliaSelezionata.toFixed(2)}°C`;
+            
+            document.getElementById("differenza").innerText = 
+                `Differenza rispetto al 2024: ${differenza.toFixed(2)}°C`;
+        }
+
+        function calcolaAnomalia(anno) {
+            let base = 0.02;  // Incremento medio per anno
+            let riferimento = 1.0; // Valore base di riferimento
+
+            let anomalia = riferimento + (anno - 2000) * base;
+            
+            console.log("Calcolo anomalia per anno", anno, "->", anomalia); // Debug
+
+            if (anomalia > 100) {
+                console.error("Errore: valore anomalo rilevato!");
+                return "Errore nei dati";
+            }
+
+            return anomalia;
+        }
+    </script>
+
+</body>
+</html>
